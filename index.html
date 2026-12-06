@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="PocketWeb">
@@ -763,6 +763,10 @@
     .app-shell.fullscreen-preview #resizer {
       display: none !important;
     }
+    .app-shell.fullscreen-preview #preview-pane {
+      display: flex !important;
+      flex: 1 !important;
+    }
 
     /* Responsive adjustments */
     @media (max-width: 767px) {
@@ -793,8 +797,6 @@
         </div>
         <div class="brand-title">
           <span class="brand-name-text">PocketWeb</span>
-          <span class="status-dot" title="100% 離線就緒"></span>
-          <span class="badge-offline" id="offline-badge">離線就緒</span>
         </div>
       </div>
 
@@ -1229,7 +1231,7 @@
       let state = {
         files: [],
         activeId: null,
-        theme: 'dark',
+        theme: 'light',
         wrap: true,
         autoRun: true,
         fontSize: 13.5,
@@ -1553,10 +1555,15 @@
         previewFrame.srcdoc = html;
       }
 
+      let prevViewModeBeforeFs = null;
       function exitFullscreen() {
         if (appShell.classList.contains('fullscreen-preview')) {
           appShell.classList.remove('fullscreen-preview');
           $('btn-fullscreen').classList.remove('active-toggle');
+          if (prevViewModeBeforeFs) {
+            setViewMode(prevViewModeBeforeFs);
+            prevViewModeBeforeFs = null;
+          }
         }
       }
 
@@ -1901,9 +1908,15 @@
 
       $('btn-fullscreen').addEventListener('click', () => {
         const entering = !appShell.classList.contains('fullscreen-preview');
-        appShell.classList.toggle('fullscreen-preview', entering);
-        $('btn-fullscreen').classList.toggle('active-toggle', entering);
-        if (entering) showToast('已進入真全螢幕（三指輕點或按 Esc 退出）');
+        if (entering) {
+          prevViewModeBeforeFs = state.viewMode;
+          setViewMode('preview');
+          appShell.classList.add('fullscreen-preview');
+          $('btn-fullscreen').classList.add('active-toggle');
+          showToast('已進入真全螢幕（三指輕點或按 Esc 退出）');
+        } else {
+          exitFullscreen();
+        }
       });
 
       $('mode-code').addEventListener('click', () => setViewMode('code'));
@@ -1966,9 +1979,7 @@
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').then(() => {
-            $('offline-badge').textContent = 'PWA 離線就緒';
-          }).catch(() => {});
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
       }
 
