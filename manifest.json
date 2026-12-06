@@ -1,0 +1,32 @@
+{
+  "name": "PocketWeb Studio — 離線 HTML 檢視與編輯器",
+  "short_name": "PocketWeb",
+  "description": "專為 iPhone、iPad 及電腦設計的 100% 離線 HTML5 / CSS3 / JS 即時檢視與編輯器，支援語法高亮、搜尋取代與安全沙盒預覽。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["developer", "utilities", "productivity"]
+}
